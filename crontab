@@ -1,8 +1,6 @@
 SHELL=/bin/sh
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 
-# Check every 6 hours (midnight, 6am, noon, 6pm)
-0 */6 * * * root set -a && . /etc/chores.env && set +a && /app/chores/run.sh citylauf-checker /app/chores/citylauf-checker/check.sh
+# Check every hour
+0 */1 * * * root set -a && . /etc/chores.env && set +a && /app/chores/run.sh citylauf-checker /app/chores/citylauf-checker/check.sh
 
-# Every 5 minutes (testing)
-*/5 * * * * root set -a && . /etc/chores.env && set +a && /app/chores/run.sh citylauf-checker /app/chores/citylauf-checker/check.sh

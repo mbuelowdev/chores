@@ -19,9 +19,7 @@ response=$(curl -sf \
     -H 'user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36' \
     "https://my.raceresult.com/RREvents/list?filter=${filter}&group=0&user=0&userID=0&geoLocation=IP&lang=en&modes=last%2Cnext")
 
-event=$(printf '%s' "$response" | jq -r \
-    --arg name "$EVENT_NAME" \
-    '[.[].Events // []] | add // [] | map(select(.name | ascii_downcase | contains($name | ascii_downcase))) | first // empty')
+event=$(printf '%s' "$response" | jq -r '[.[].Events // []] | add // [] | first // empty')
 
 if [ -z "$event" ]; then
     log "Not found yet."
