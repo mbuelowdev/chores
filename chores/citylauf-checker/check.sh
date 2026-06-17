@@ -1,6 +1,6 @@
 #!/bin/sh
 
-EVENT_NAME="34. Rostocker Citylauf"
+EVENT_NAME="35. Rostocker Citylauf"
 FLAG_FILE="/data/$(printf '%s' "$EVENT_NAME" | sha256sum | awk '{print $1}').flag"
 
 log() {
