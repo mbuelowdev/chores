@@ -1,0 +1,2 @@
+# Check every 6 hours (midnight, 6am, noon, 6pm)
+0 */6 * * * /app/chores/citylauf-checker/check.sh >> /var/log/citylauf.log 2>&1

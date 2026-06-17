@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "name": "home.mbuelow.dev/chores",
+  "tag": "latest",
+  "url": "home.mbuelow.dev",
+  "informDiscord": true,
+  "_documentation1": "The arguments are being passed to docker run. They can be empty.",
+  "_documentation2": "You can mount custom stuff via the path /deployments/home_mbuelow_dev_chores/.",
+  "_documentation3": "0.0.0.0 exposes the service publicly and 172.17.0.1 internally",
+  "deployImages": [
+    {
+        "name": "home.mbuelow.dev/chores",
+        "tag": "latest",
+        "argPorts": "",
+        "argVolumes": "-v chores_data:/data",
+        "argExtra": " -e TEXTBELT_API_KEY -e PHONE_NUMBER"
+    }
+  ]
+}
