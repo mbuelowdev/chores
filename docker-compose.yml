@@ -3,8 +3,8 @@ services:
     build: .
     restart: unless-stopped
     environment:
-      - TEXTBELT_API_KEY=${TEXTBELT_API_KEY}
-      - PHONE_NUMBER=${PHONE_NUMBER}
+      - TEXTBELT_API_KEY
+      - PHONE_NUMBER
     volumes:
       - chores_data:/data
 

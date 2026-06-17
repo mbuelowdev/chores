@@ -1,13 +1,17 @@
-FROM alpine:3.20
+FROM debian:bookworm-slim
 
-# Install curl, dcron (minimal cron daemon), and jq
-RUN apk add --no-cache curl dcron jq
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates cron curl jq \
+    && rm -rf /var/lib/apt/lists/*
 
-# Copy the crontab
-COPY crontab /etc/crontabs/root
+COPY crontab /etc/cron.d/chores
+RUN chmod 0644 /etc/cron.d/chores
 
-# Copy code
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod 0755 /entrypoint.sh
+
 COPY . /app
+RUN chmod +x /app/chores/run.sh /app/chores/citylauf-checker/check.sh
 
-# dcron runs in the foreground
-CMD ["crond", "-f", "-d", "8"]
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["cron", "-f"]
