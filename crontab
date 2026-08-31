@@ -2,5 +2,5 @@ SHELL=/bin/sh
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 
 # Check every hour
-0 */1 * * * root set -a && . /etc/chores.env && set +a && /app/chores/run.sh citylauf-checker /app/chores/citylauf-checker/check.sh
+#0 */1 * * * root set -a && . /etc/chores.env && set +a && /app/chores/run.sh citylauf-checker /app/chores/citylauf-checker/check.sh
 
