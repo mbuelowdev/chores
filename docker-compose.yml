@@ -5,6 +5,7 @@ services:
     environment:
       - TEXTBELT_API_KEY
       - PHONE_NUMBER
+      - EGON_DISCORD_TOKEN
     volumes:
       - chores_data:/data
 

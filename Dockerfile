@@ -11,7 +11,7 @@ COPY entrypoint.sh /entrypoint.sh
 RUN chmod 0755 /entrypoint.sh
 
 COPY . /app
-RUN chmod +x /app/chores/run.sh /app/chores/citylauf-checker/check.sh
+RUN chmod +x /app/chores/run.sh /app/chores/citylauf-checker/check.sh /app/chores/koeln-termin-checker/check.sh
 
 ENTRYPOINT ["/entrypoint.sh"]
 CMD ["cron", "-f"]
