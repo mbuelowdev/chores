@@ -6,7 +6,11 @@ BODY='action_type=search&steps=servicessearch_resultsbookingfinish&step_current=
 UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36'
 FLAG_FILE="/data/koeln-termin.flag"
 STARTUP_FLAG_FILE="/data/koeln-termin-startup.flag"
+FAILING_SINCE_FILE="/data/koeln-termin-failing-since"
+FAIL_NOTIFIED_FLAG_FILE="/data/koeln-termin-fail-notified.flag"
 DISCORD_USERS="1012247275940085862 166158031657107456"
+ADMIN_USER="1012247275940085862"
+FAIL_ALERT_SECONDS=43200
 JAR=$(mktemp)
 trap 'rm -f "$JAR"' EXIT
 
@@ -29,6 +33,22 @@ discord_dm() {
         -H "Authorization: Bot $DISCORD_TOKEN" -H 'Content-Type: application/json' -d @-
 }
 
+# Log, and DM the admin once when the site has failed for 12 h straight
+fail() {
+    log "$1"
+    [ -f "$FAILING_SINCE_FILE" ] || date +%s > "$FAILING_SINCE_FILE"
+    since=$(cat "$FAILING_SINCE_FILE")
+    if [ $(( $(date +%s) - since )) -ge "$FAIL_ALERT_SECONDS" ] && [ ! -f "$FAIL_NOTIFIED_FLAG_FILE" ]; then
+        if discord_dm "$ADMIN_USER" "Termin-Checker Köln: Die Abfrage schlägt seit über 12 Stunden fehl. Letzter Fehler: $1"; then
+            touch "$FAIL_NOTIFIED_FLAG_FILE"
+            log "Failure DM sent."
+        else
+            log "Failure DM failed."
+        fi
+    fi
+    exit 1
+}
+
 if [ ! -f "$STARTUP_FLAG_FILE" ]; then
     failed=0
     for user in $DISCORD_USERS; do
@@ -42,23 +62,23 @@ fi
 # Fresh session: the form token must match the session cookies
 token=$(curl -sf -c "$JAR" -A "$UA" "$URL" | grep -o "__RequestVerificationToken' value='[^']*" | sed "s/.*value='//")
 if [ -z "$token" ]; then
-    log "Could not get form token."
-    exit 1
+    fail "Could not get form token."
 fi
 
 response=$(curl -sf -b "$JAR" -c "$JAR" -A "$UA" -e "$URL" -H 'Origin: https://termine.stadt-koeln.de' \
     --data-urlencode "__RequestVerificationToken=$token" -d "$BODY" "$URL")
 
 if printf '%s' "$response" | grep -q 'Keine freien Termine gefunden'; then
+    rm -f "$FAILING_SINCE_FILE" "$FAIL_NOTIFIED_FLAG_FILE"
     log "No appointments."
     exit 0
 fi
 
 # Guard against error pages being mistaken for free slots
 if ! printf '%s' "$response" | grep -q 'Auswahl des Termins'; then
-    log "Unexpected response, not the appointment page."
-    exit 1
+    fail "Unexpected response, not the appointment page."
 fi
+rm -f "$FAILING_SINCE_FILE" "$FAIL_NOTIFIED_FLAG_FILE"
 
 log "Appointments available, sending Discord DMs..."
 failed=0
