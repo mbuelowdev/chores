@@ -1,5 +1,5 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.6",
   "name": "home.mbuelow.dev/chores",
   "tag": "latest",
   "url": "home.mbuelow.dev",
@@ -13,7 +13,7 @@
         "tag": "latest",
         "argPorts": "",
         "argVolumes": "-v chores_data_1:/data",
-        "argExtra": " -e TEXTBELT_API_KEY -e PHONE_NUMBER -e EGON_DISCORD_TOKEN"
+        "argExtra": " -e TEXTBELT_API_KEY -e PHONE_NUMBER -e DISCORD_TOKEN"
     }
   ]
 }

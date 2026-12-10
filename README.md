@@ -21,7 +21,7 @@ cp .env.example .env
 |----------|-------------|
 | `TEXTBELT_API_KEY` | API key from [textbelt.com](https://textbelt.com) |
 | `PHONE_NUMBER` | E.164 phone number to receive SMS (e.g. `+49123123123`) |
-| `EGON_DISCORD_TOKEN` | Discord bot token of egon, used to DM appointment alerts |
+| `DISCORD_TOKEN` | Discord bot token of egon, used to DM appointment alerts |
 
 After creating or changing `.env`, recreate the container so it picks up the values:
 

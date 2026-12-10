@@ -21,11 +21,11 @@ fi
 # DM via egon's bot token: open a DM channel, then post into it
 discord_dm() {
     channel=$(curl -sf -X POST https://discord.com/api/v10/users/@me/channels \
-        -H "Authorization: Bot $EGON_DISCORD_TOKEN" -H 'Content-Type: application/json' \
+        -H "Authorization: Bot $DISCORD_TOKEN" -H 'Content-Type: application/json' \
         -d "{\"recipient_id\":\"$1\"}" | jq -r '.id // empty')
     [ -n "$channel" ] || return 1
     jq -n --arg c "$2" '{content: $c}' | curl -sf -o /dev/null -X POST "https://discord.com/api/v10/channels/$channel/messages" \
-        -H "Authorization: Bot $EGON_DISCORD_TOKEN" -H 'Content-Type: application/json' -d @-
+        -H "Authorization: Bot $DISCORD_TOKEN" -H 'Content-Type: application/json' -d @-
 }
 
 # Fresh session: the form token must match the session cookies
