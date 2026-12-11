@@ -7,7 +7,7 @@ Personal background tasks run in a single Docker container on a cron schedule.
 | Chore | Schedule | Description |
 |-------|----------|-------------|
 | [citylauf-checker](chores/citylauf-checker/check.sh) | Every 6 hours | Sends an SMS when the Rostocker Citylauf appears on raceresult.com |
-| [koeln-termin-checker](chores/koeln-termin-checker/check.sh) | Every 30 minutes | DMs two Discord users via egon once Kundenzentrum Köln appointments are available, then stops checking |
+| [koeln-termin-checker](chores/koeln-termin-checker/check.sh) | Every 5 minutes | DMs two Discord users via egon once Kundenzentrum Köln appointments are available, then stops checking |
 
 ## Configuration
 

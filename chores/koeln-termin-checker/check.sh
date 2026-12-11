@@ -53,7 +53,7 @@ fail() {
 if [ ! -f "$STARTUP_FLAG_FILE" ]; then
     failed=0
     for user in $DISCORD_USERS; do
-        discord_dm "$user" "Der Termin-Checker für das Kundenzentrum Köln ist jetzt aktiv. Er prüft jede halbe Stunde und meldet sich einmal, sobald Termine frei sind. Danach hört er auf." \
+        discord_dm "$user" "Der Termin-Checker für das Kundenzentrum Köln ist jetzt aktiv. Er prüft alle 5 Minuten und meldet sich einmal, sobald Termine frei sind. Danach hört er auf." \
             || { log "Startup DM to $user failed."; failed=1; }
     done
     # Retry next run if any DM failed
